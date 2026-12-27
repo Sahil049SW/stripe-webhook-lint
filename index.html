@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Stripe Webhook Lint — Local Browser Auditor</title>
+    <meta
+      name="description"
+      content="100% client-side static auditor for the 7 Stripe webhook bugs that silently leak SaaS revenue. Zero network calls."
+    />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <header class="topbar">
+        <div>
+          <h1>Stripe Webhook Lint</h1>
+          <p class="subtitle">
+            Catch the 7 silent Stripe webhook bugs before they leak MRR.
+          </p>
+        </div>
+        <div class="privacy-badge" title="No backend, no analytics, no LLM API calls">
+          <span class="dot"></span>
+          100% Local in Browser &bull; 0 Network Calls
+        </div>
+      </header>
+
+      <main class="grid">
+        <section class="panel">
+          <div class="panel-header">
+            <span class="panel-title">Webhook Handler (JS / TS / Python)</span>
+            <div id="preset-bar" class="preset-bar"></div>
+          </div>
+          <textarea
+            id="code-input"
+            spellcheck="false"
+            placeholder="Paste your Stripe webhook handler here..."
+          ></textarea>
+          <div class="panel-footer">
+            <button id="run-btn" class="btn-primary" type="button">Run Audit</button>
+            <button id="clear-btn" class="btn-ghost" type="button">Clear</button>
+            <button id="copy-btn" class="btn-ghost" type="button">Copy Markdown</button>
+            <span id="lang-label" class="meta"></span>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <span class="panel-title">Audit Report</span>
+            <span id="score-pill" class="score-pill"></span>
+          </div>
+          <div id="report-root" class="report-root"></div>
+
+          <aside class="cta-box">
+            <div class="cta-title">Need a live Stripe-to-DB drift audit?</div>
+            <p class="cta-copy">
+              Static lint catches handler bugs. For live billing mismatches (duplicate
+              subscriptions, canceled users still on Pro, webhook retry fixes + tests), I run
+              a read-only <strong>$149 Silent Failure Audit</strong> (48h turnaround,
+              <code>Subscriptions: Read</code> key only).
+            </p>
+            <div class="cta-links">
+              <a href="https://sahil-portfolio-14d.pages.dev/" target="_blank" rel="noopener">Portfolio &amp; Audit Details</a>
+              <a href="https://github.com/Sahil049SW/ledgerguard" target="_blank" rel="noopener">LedgerGuard CLI (OSS)</a>
+              <a href="mailto:swainsahil079@gmail.com?subject=Stripe%20Webhook%20Audit">Email swainsahil079@gmail.com</a>
+            </div>
+          </aside>
+        </section>
+      </main>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
