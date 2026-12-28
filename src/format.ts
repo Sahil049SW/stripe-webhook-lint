@@ -1,3 +1,4 @@
+import { getFixSnippet } from './fixes';
 import type { AuditReport } from './types';
 
 export function formatReportMarkdown(report: AuditReport): string {
@@ -12,7 +13,11 @@ export function formatReportMarkdown(report: AuditReport): string {
     .map((result) => {
       const finding = result.finding!;
       const linePart = finding.line !== null ? ` (Line ${finding.line})` : '';
-      return `- [${finding.severity.toUpperCase()}] ${finding.title}${linePart}: ${finding.message}`;
+      const line = `- [${finding.severity.toUpperCase()}] ${finding.title}${linePart}: ${finding.message}`;
+      const fixCode = finding.fixSnippet ?? getFixSnippet(finding.ruleId, report.language)?.code;
+      if (!fixCode) return line;
+      const lang = report.language === 'python' ? 'python' : 'ts';
+      return `${line}\n\n\`\`\`${lang}\n${fixCode}\n\`\`\``;
     });
 
   return [header, ...failedLines].join('\n');

@@ -1,4 +1,5 @@
 import { auditWebhookCode } from './engine';
+import { getFixSnippet } from './fixes';
 import { formatReportMarkdown } from './format';
 import { SAMPLE_PRESETS } from './presets/samples';
 import type { AuditReport } from './types';
@@ -77,7 +78,32 @@ function renderAudit(): void {
 
     if (r.finding) {
       card.appendChild(el('p', 'rule-msg', r.finding.message));
-      card.appendChild(el('pre', 'snippet', r.finding.fixSnippet));
+      const fixCode = r.finding.fixSnippet ?? getFixSnippet(r.ruleId, report.language)?.code;
+      if (fixCode) {
+        const details = el('details', 'fix-details');
+        details.appendChild(el('summary', undefined, 'Suggested fix'));
+        const pre = el('pre');
+        pre.appendChild(el('code', undefined, fixCode));
+        details.appendChild(pre);
+        const copyFixBtn = el('button', 'copy-fix-btn', 'Copy fix');
+        copyFixBtn.type = 'button';
+        let copyFixResetTimer: number | undefined;
+        copyFixBtn.addEventListener('click', async () => {
+          let label = 'Copied';
+          try {
+            await navigator.clipboard.writeText(fixCode);
+          } catch {
+            label = 'Copy failed';
+          }
+          copyFixBtn.textContent = label;
+          window.clearTimeout(copyFixResetTimer);
+          copyFixResetTimer = window.setTimeout(() => {
+            copyFixBtn.textContent = 'Copy fix';
+          }, 1500);
+        });
+        details.appendChild(copyFixBtn);
+        card.appendChild(details);
+      }
     }
 
     reportRoot.appendChild(card);

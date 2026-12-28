@@ -17,7 +17,7 @@ export interface Finding {
   severity: Severity;
   line: number | null;
   message: string;
-  fixSnippet: string;
+  fixSnippet?: string;
 }
 
 export interface RuleResult {

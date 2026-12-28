@@ -29,7 +29,11 @@ describe('formatReportMarkdown', () => {
 
     expect(formatReportMarkdown(report)).toBe(
       '# Stripe Webhook Lint Report (6/7 passed, javascript)\n' +
-        '- [HIGH] Deduplicate retries by Stripe event.id (Line 12): No event.id deduplication found.'
+        '- [HIGH] Deduplicate retries by Stripe event.id (Line 12): No event.id deduplication found.\n' +
+        '\n' +
+        '```ts\n' +
+        '// fix\n' +
+        '```'
     );
   });
 
