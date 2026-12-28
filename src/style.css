@@ -305,3 +305,9 @@ textarea:focus {
 .cta-links a:hover {
   text-decoration: underline;
 }
+
+.cta-kickoff {
+  margin: 10px 0 0;
+  color: #cbd5e1;
+  font-size: 0.82rem;
+}

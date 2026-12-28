@@ -12,15 +12,19 @@ const WISE_CHECKOUT = 'https://wise.com/pay/r/13sEZQwK3deKoxU';
 function ctaBox(source: string): string {
   const match = source.match(/<aside class="cta-box">[\s\S]*?<\/aside>/);
   expect(match, 'index.html should contain the CTA box').toBeTruthy();
-  return match![0];
+  return match![0].replace(/\s+/g, ' ');
 }
 
 describe('Silent Failure Audit CTA and README links', () => {
   it('keeps the CTA diagnostic-only, with the anchored audit link and Wise checkout', () => {
     const cta = ctaBox(html);
 
-    expect(cta.toLowerCase()).not.toContain('fixes');
     expect(cta).not.toMatch(/webhook retry fixes/i);
+    expect(cta).toMatch(/within 48 hours you get a written report/i);
+    expect(cta).toMatch(/no production writes/i);
+    expect(cta).toMatch(/if you want me to ship the fixes, I quote that separately/i);
+    expect(cta).toMatch(/read-only repo link/i);
+    expect(cta).toMatch(/restricted read-only Stripe key/i);
     expect(cta).toContain(`href="${AUDIT_DETAILS}"`);
     expect(cta).not.toContain('href="https://sahil-portfolio-14d.pages.dev/"');
     expect(cta).toContain(`href="${WISE_CHECKOUT}"`);
@@ -33,5 +37,8 @@ describe('Silent Failure Audit CTA and README links', () => {
     expect(readme).toContain(LIVE_APP);
     expect(readme).toContain(AUDIT_DETAILS);
     expect(readme).toContain(WISE_CHECKOUT);
+    expect(readme).toMatch(/read-only GitHub repo link/i);
+    expect(readme).toMatch(/restricted read-only Stripe key/i);
+    expect(readme).toMatch(/after paying/i);
   });
 });

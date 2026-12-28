@@ -22,12 +22,12 @@ This is single-file static analysis, not cross-file AST or runtime verification.
 
 ## Silent Failure Audit
 
-The $149 Silent Failure Audit is a read-only diagnostic of live Stripe-to-database billing mismatches. You get a 48-hour async written report. There are no calls and no production writes. Implementation PRs are not included; they are an optional paid follow-up.
+The $149 Silent Failure Audit is a read-only diagnostic of live Stripe-to-database billing mismatches. Within 48 hours you get a written report with patch recommendations. No meetings and no production writes. If you want me to ship the fixes, I quote that separately.
 
 - Audit details: [https://sahil-portfolio-14d.pages.dev/#silent-failure-audit](https://sahil-portfolio-14d.pages.dev/#silent-failure-audit)
 - $149 audit checkout: [https://wise.com/pay/r/13sEZQwK3deKoxU](https://wise.com/pay/r/13sEZQwK3deKoxU)
 
-After paying, email a read-only GitHub repo link and Stripe read-only access (plus an optional scrubbed non-PII status CSV) to swainsahil079@gmail.com to start the 48-hour clock.
+After paying, email a read-only GitHub repo link and a restricted read-only Stripe key to swainsahil079@gmail.com to start the 48 hours.
 
 ## Local Development
 
