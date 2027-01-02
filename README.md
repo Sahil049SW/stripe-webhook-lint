@@ -20,14 +20,12 @@ Stripe Webhook Lint is a 100% browser-side static auditor for Stripe webhook han
 
 This is single-file static analysis, not cross-file AST or runtime verification. It cannot follow helper functions across files, inspect runtime state, or prove that a handler is correct in production. For live Stripe-to-DB reconciliation, see [LedgerGuard](https://github.com/Sahil049SW/ledgerguard).
 
-## Silent Failure Audit
+## Billing Bug Fix
 
-The $149 Silent Failure Audit is a read-only diagnostic of live Stripe-to-database billing mismatches. Within 48 hours you get a written report with patch recommendations. No meetings and no production writes. If you want me to ship the fixes, I quote that separately.
+If this linter flags something in your handler, or you suspect a silent billing failure, I'll find and fix up to 3 billing or webhook bugs and deliver them as a pull request with tests within 5 days. $249 flat, paid after you merge.
 
-- Audit details: [https://sahil-portfolio-14d.pages.dev/#silent-failure-audit](https://sahil-portfolio-14d.pages.dev/#silent-failure-audit)
-- $149 audit checkout: [https://wise.com/pay/r/13sEZQwK3deKoxU](https://wise.com/pay/r/13sEZQwK3deKoxU)
-
-After paying, email a read-only GitHub repo link and a restricted read-only Stripe key to swainsahil079@gmail.com to start the 48 hours.
+- Details: https://sahil-portfolio-14d.pages.dev/#silent-failure-audit
+- Start: email swainsahil079@gmail.com with your repo link
 
 ## Local Development
 
